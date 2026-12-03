@@ -1,0 +1,23 @@
+#!/bin/sh
+#
+# sortarg2 - print the given words sorted, on a single line
+
+if [ "$#" -lt 1 ]; then
+    echo "Usage: sortarg2 <word1> <word2> ... <wordn>"
+    exit 1
+fi
+
+# One word per line -> sort -> join back on a single line
+while [ -n "$1" ]; do
+    echo "$1"
+    shift 1
+done \
+    | sort \
+    | while read -r line; do
+        echo -n "$line "
+    done
+
+echo ""
+
+exit
+

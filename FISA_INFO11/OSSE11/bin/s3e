@@ -1,0 +1,11 @@
+#!/bin/sh
+
+. s3tool.sh
+
+if [ "$#" -ne 3 ]; then
+    echo "Usage: s3e int1 int2 int3" >&2;
+    exit 1
+fi
+
+s36int "$@"
+

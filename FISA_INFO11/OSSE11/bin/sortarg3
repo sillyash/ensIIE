@@ -1,0 +1,37 @@
+#!/bin/sh
+
+if [ "$#" -lt 1 ]; then
+    echo "Usage: sortarg3 <word1> <word2> ... <wordn>" >&2
+    exit 1
+fi
+
+while [ "$#" -gt 0 ]; do
+    # 1. min <- plus petit des arguments
+    min="$1"
+    for arg in "$@"; do
+        if expr "x$arg" \< "x$min" > /dev/null; then
+            min="$arg"
+        fi
+    done
+
+    # 2. args <- chaîne contenant tous les autres arguments
+    #    (on ne retire qu'UNE occurrence de min, pour gérer les doublons)
+    args=""
+    retire=0
+    for arg in "$@"; do
+        if [ "$retire" -eq 0 ] && [ "$arg" = "$min" ]; then
+            retire=1
+        else
+            args="$args $arg"
+        fi
+    done
+
+    # 3. Écrire min sur la sortie standard
+    echo "$min"
+
+    # 4. Mettre à jour la liste des arguments
+    set -- $args
+done
+
+exit 0
+

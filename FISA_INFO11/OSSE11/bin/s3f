@@ -1,0 +1,23 @@
+#!/bin/sh
+
+. s3tool.sh
+
+if [ "$#" -ne 3 ]; then
+    echo "Usage: s3f file1 file2 file3" >&2;
+    exit 1
+fi
+
+filesizes=""
+
+for f in "$@"; do
+    if [ ! -f "$f" ]; then
+        echo "$f is not a file." >&2;
+        exit 1
+    fi
+
+    size="$(stat --format="%s" "$f")"
+    filesizes="$size $filesizes"
+done;
+
+s36int $filesizes
+

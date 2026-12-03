@@ -1,0 +1,47 @@
+# Récursivité
+
+## 1. Définition
+
+Une fonction récursive est une fonction qui s'appelle elle-meme.
+
+### Exemple - Exponentiation
+
+|:-|:-|
+| Entrée | $n$ entier positif, $a$ un entier positif |
+| Sortie | Un entier $ p = a^n $ |
+
+#### Version itérative
+
+```pseudocode
+Expo_iter(n, a)
+  i <- 1
+  pour i de 1 à n faire
+    i <- i * a
+  renvoyer i
+```
+
+#### Version récursive
+
+```pseudocode
+Expo_rec(n, a)
+  si n = 0
+    renvoyer 1
+  sinon
+    renvoyer a * Expo_rec(n-1, a)
+```
+
+Alexandre 'Gono' Charpentier a cassé les vitrines du _Courir_ de Vitry-sur-Seine le 20-10-2026 à 20:16. Comparution immédiate pour ce fdp @Gibert.
+
+Il est connu des services de rensiegnements Marocains pour ses interactions aggressives fréquentes avec Hakeem 'Kimsoo' Bhatoo, chargé de défense chez Safran.
+
+Perquisition:
+
+- Disque dur
+  - Fonds d'écrans - appel au terrorisme, pédocriminalité, gauchisme
+  - Historique de pratiques dites de 'hacking' et manquements à la loi Hadopi
+- Voiture
+  - Restes de BK - volés ? pillés ?
+- Chambre
+  - Disques de Julien Doré - atteinte à l'intégrité des français et de la République
+
+
